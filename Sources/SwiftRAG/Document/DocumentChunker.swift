@@ -33,7 +33,12 @@ public struct DocumentChunker: Sendable {
 
     public init(strategy: ChunkingStrategy = .fixedSize(size: 512, overlap: 64)) {
         if case .fixedSize(let size, let overlap) = strategy {
+            precondition(overlap >= 0, "Overlap must be non-negative")
             precondition(overlap < size, "Overlap must be smaller than chunk size")
+        }
+        if case .sentenceAware(let targetSize, let overlapSentences) = strategy {
+            precondition(targetSize > 0, "targetSize must be positive")
+            precondition(overlapSentences >= 0, "overlapSentences must be non-negative")
         }
         self.strategy = strategy
     }
